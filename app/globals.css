@@ -978,7 +978,7 @@ a:hover .arrow-icon {
     right: 18px;
     bottom: 18px;
     left: auto;
-    width: clamp(130px, 42vw, 168px);
+    width: clamp(116px, 32vw, 130px);
     aspect-ratio: 9 / 16;
     border-radius: 12px;
     background: transparent;
@@ -1122,7 +1122,7 @@ a:hover .arrow-icon {
   .hero-video-card {
     right: 14px;
     bottom: 14px;
-    width: clamp(130px, 42vw, 168px);
+    width: clamp(116px, 32vw, 130px);
   }
 
   .intro-caption {
