@@ -1,0 +1,168 @@
+.page {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: 36px 20px;
+  background:
+    radial-gradient(ellipse at 12% 90%, rgba(228, 179, 90, 0.13), transparent 40%),
+    var(--paper);
+}
+
+.orb {
+  position: absolute;
+  top: -190px;
+  right: -130px;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(228, 179, 90, 0.34);
+  border-radius: 50%;
+}
+
+.profile {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 470px);
+  padding: 34px clamp(22px, 7vw, 48px) 28px;
+  border: 1px solid rgba(149, 114, 62, 0.17);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 70px rgba(48, 41, 28, 0.1);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.monogram {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin: 0 auto 18px;
+  padding-right: 3px;
+  border: 1px solid rgba(149, 114, 62, 0.5);
+  border-radius: 50%;
+  color: var(--olive);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-style: italic;
+  letter-spacing: -4px;
+}
+
+.portrait {
+  display: block;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 19px;
+  border: 3px solid rgba(228, 179, 90, 0.72);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--olive);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile h1 {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px, 7vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.description {
+  margin: 12px 0 26px;
+  color: #6d6c65;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.linkList {
+  display: grid;
+  gap: 10px;
+}
+
+.link {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 17px;
+  border: 1px solid rgba(32, 35, 31, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: #fff;
+}
+
+.primaryLink {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.primaryLink:hover {
+  background: #edc77f;
+}
+
+.arrow {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 180ms ease;
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.footer {
+  margin: 22px 0 0;
+  color: #777a72;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-style: italic;
+}
+
+@media (max-width: 420px) {
+  .profile {
+    padding-top: 27px;
+    padding-bottom: 24px;
+  }
+
+  .link {
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .arrow {
+    transition: none;
+  }
+}
