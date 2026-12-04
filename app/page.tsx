@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type SoundVideoProps = {
   src: string;
@@ -8,6 +8,10 @@ type SoundVideoProps = {
   wrapperClassName: string;
   videoClassName: string;
   caption?: string;
+};
+
+type VideoWithWebkitFullscreen = HTMLVideoElement & {
+  webkitEnterFullscreen?: () => void;
 };
 
 function ArrowIcon() {
@@ -31,10 +35,50 @@ function SoundVideo({
   caption,
 }: SoundVideoProps) {
   const [muted, setMuted] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState(false);
+  const playerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const updateFullscreen = () => {
+      setIsFullscreen(document.fullscreenElement === playerRef.current);
+    };
+
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    return () => {
+      document.removeEventListener("fullscreenchange", updateFullscreen);
+    };
+  }, []);
+
+  const toggleFullscreen = () => {
+    const player = playerRef.current;
+    if (!player) return;
+
+    setFullscreenError(false);
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => setFullscreenError(true));
+      return;
+    }
+
+    if (player.requestFullscreen) {
+      void player.requestFullscreen().catch(() => setFullscreenError(true));
+      return;
+    }
+
+    const video = videoRef.current as VideoWithWebkitFullscreen | null;
+    if (video?.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+      return;
+    }
+
+    setFullscreenError(true);
+  };
 
   return (
-    <div className={wrapperClassName}>
+    <div ref={playerRef} className={wrapperClassName}>
       <video
+        ref={videoRef}
         className={videoClassName}
         autoPlay
         muted={muted}
@@ -45,25 +89,47 @@ function SoundVideo({
       >
         <source src={src} type="video/mp4" />
       </video>
-      <button
-        className="video-sound-toggle"
-        type="button"
-        aria-label={muted ? "Ativar som" : "Desativar som"}
-        aria-pressed={!muted}
-        onClick={() => setMuted((current) => !current)}
-      >
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-          <path d="M3 8v4h3l4 3V5L6 8H3Z" />
-          {muted ? (
-            <path d="m13 8 4 4m0-4-4 4" />
-          ) : (
-            <>
-              <path d="M13 7a4 4 0 0 1 0 6" />
-              <path d="M15 5a7 7 0 0 1 0 10" />
-            </>
-          )}
-        </svg>
-      </button>
+      <div className="video-controls">
+        <button
+          className="video-sound-toggle"
+          type="button"
+          aria-label={muted ? "Ativar som" : "Desativar som"}
+          aria-pressed={!muted}
+          onClick={() => setMuted((current) => !current)}
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M3 8v4h3l4 3V5L6 8H3Z" />
+            {muted ? (
+              <path d="m13 8 4 4m0-4-4 4" />
+            ) : (
+              <>
+                <path d="M13 7a4 4 0 0 1 0 6" />
+                <path d="M15 5a7 7 0 0 1 0 10" />
+              </>
+            )}
+          </svg>
+        </button>
+        <button
+          className="video-fullscreen-toggle"
+          type="button"
+          aria-label={isFullscreen ? "Sair da tela cheia" : "Ver em tela cheia"}
+          aria-pressed={isFullscreen}
+          onClick={toggleFullscreen}
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            {isFullscreen ? (
+              <path d="M7 3v4H3m14 0h-4V3m0 14v-4h4M3 13h4v4" />
+            ) : (
+              <path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4" />
+            )}
+          </svg>
+        </button>
+      </div>
+      {fullscreenError && (
+        <span className="video-control-error" role="status">
+          Tela cheia indisponível neste dispositivo.
+        </span>
+      )}
       {caption && <span className="hero-video-label">{caption}</span>}
     </div>
   );
